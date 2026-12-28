@@ -1,6 +1,6 @@
 # Blockintosh 简体中文语言包
 
-为 Apple 芯片 Mac 上的 [Blockintosh](https://github.com/multision/BedrockOnMacOS) 提供简体中文界面。覆盖首次设置、账号、游戏导航、《我的世界：地下城》安装管理、模组与部分图形设置。英文原文没有对应译文时会原样显示。
+为 Apple 芯片 Mac 上的 [Blockintosh](https://github.com/multision/BedrockOnMacOS) 提供简体中文界面。覆盖首次设置、账号、游戏导航、《我的世界：地下城》安装管理、模组、常规设置与部分图形设置。英文原文没有对应译文时会原样显示。
 
 **仅适配 [Blockintosh 0.7.1 Beta · Build 85](https://github.com/multision/BedrockOnMacOS/releases/tag/v0.7.1-beta.85)。** 这是社区维护的非官方源码补丁。上游没有提供本项目所需的语言包接口，因此安装时会在本机重新编译启动器主程序，并用本机临时签名替换原厂签名。请在安装前了解以下限制。
 
@@ -61,7 +61,7 @@ zsh restore.command
 ~/Library/Application Support/Blockintosh-Languages/
 ```
 
-编辑其中的 `zh-Hans.json`，保存为 UTF-8 后重启启动器。安装时仅在该文件不存在时复制仓库词典，避免覆盖个人改动。请保留同目录的 `original-85` 和 `installed.sha256`，恢复原版要用到它们。
+编辑其中的 `zh-Hans.json`，保存为 UTF-8 后重启启动器。安装时只补充缺失的词条，保留个人改动。更新旧版汉化时，请先恢复原版，再运行新版安装脚本。请保留同目录的 `original-85` 和 `installed.sha256`，恢复原版要用到它们。
 
 ```json
 {

@@ -7,6 +7,19 @@ from prepare import BASE, check_dict
 
 
 class LanguageTests(unittest.TestCase):
+    def test_general_settings_upgrade(self):
+        from plugin import merge_language
+
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "zh-Hans.json"
+            path.write_text('{"Play":"我的译文"}')
+            merge_language(path, BASE / path.name)
+            data = check_dict(path)
+            self.assertEqual(data["Play"], "我的译文")
+            for key in ("Shader caches", "Share activity", "Discord presence off",
+                        "Start in full screen", "Allow wallpaper snapshots"):
+                self.assertIn(key, data)
+
     def test_navigation(self):
         translations = check_dict(BASE / "zh-Hans.json")
         for key in ("Play", "PLAY", "Mods", "Manage installation", "Settings"):

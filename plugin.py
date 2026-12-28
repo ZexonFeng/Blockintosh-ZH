@@ -58,6 +58,21 @@ def ensure_idle():
         raise SystemExit("请先退出 Blockintosh（⌘Q）。")
 
 
+def merge_language(lang, defaults):
+    """Only fill missing keys; preserve local translation changes."""
+    existing = check_dict(lang) if lang.exists() else {}
+    merged = {**check_dict(defaults), **existing}
+    if merged == existing:
+        return
+    with tempfile.TemporaryDirectory(dir=lang.parent) as folder:
+        new = Path(folder) / lang.name
+        new.write_text(json.dumps(merged, ensure_ascii=False, indent=2, sort_keys=True) + "\n")
+        check_dict(new)
+        if lang.exists():
+            shutil.copystat(lang, new)
+        new.replace(lang)
+
+
 def stage(target, directory, binary=None):
     app = directory / target.name
     sp.run(["/bin/cp", "-cR", target, app], check=True)
@@ -67,9 +82,7 @@ def stage(target, directory, binary=None):
         verify(app, True)
         save_backup(app / "Contents")
         lang = HOME / "zh-Hans.json"
-        if not lang.exists():
-            shutil.copy2(BASE / lang.name, lang)
-        check_dict(lang)
+        merge_language(lang, BASE / lang.name)
         shutil.copy2(binary, app / "Contents" / EXE)
         sp.run(
             [

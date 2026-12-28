@@ -48,6 +48,11 @@ def prepare(source, out):
                     raise ValueError("缺少译文 " + en)
                 used.add(en)
             text = text[:start] + "biText(" + key + ")" + text[start + size :]
+        # Translate runtime status and multiline help at the point of display.
+        if name == "LauncherDiscord.swift":
+            text = text.replace("presence.status", "biText(presence.status)")
+        if name == "LauncherPages.swift":
+            text = text.replace("more: SettingsHelp.backgroundCap", "more: biText(SettingsHelp.backgroundCap)")
         (out / name).write_text(text)
     shutil.copy2(BASE / "Language.swift", out / "Language.swift")
     print(f"已检查 {len(files)} 个源码文件，接入 {len(used)} 条静态译文。", flush=True)
